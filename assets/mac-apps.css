@@ -1,0 +1,63 @@
+/* Posters for the Mac apps page. Same pattern as site.css: day by default, night follows the device. */
+:root {
+  --mural-bg: #d8ccff;
+  --mural-ink: #2b1457;
+  --frame: #2b1457;
+  --sky: #ffa45c;
+  --sun: #fff3d6;
+  --peaks: #cc4f7d;
+  --hills: #5e3a86;
+
+  --bee-bg: #ffb52e;
+  --bee-ink: #3b1d00;
+  --comb-1: #ffd36e;
+  --comb-2: #f08c1a;
+  --dial: #3b1d00;
+  --dial-ink: #ffe3a3;
+  --cool: #58b7ff;
+
+  --net-bg: #8fe3dc;
+  --net-ink: #05363b;
+  --menubar: #05363b;
+  --bar-1: #0f7f86;
+  --bar-2: #ff6b4a;
+  --bar-3: #f4fffd;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mural-bg: #20143f;
+    --mural-ink: #d8ccff;
+    --frame: #0d0720;
+    --sky: #d97a3c;
+    --sun: #ffe4b0;
+    --peaks: #a33c65;
+    --hills: #482b6b;
+
+    --bee-bg: #331d05;
+    --bee-ink: #ffc65c;
+    --comb-1: #a86a14;
+    --comb-2: #7a450b;
+    --dial: #170b00;
+    --dial-ink: #ffd98c;
+
+    --net-bg: #062c30;
+    --net-ink: #9be8e1;
+    --menubar: #021618;
+    --bar-1: #1c8b91;
+    --bar-2: #f0684a;
+    --bar-3: #c9f3ee;
+  }
+}
+
+.mural { background: var(--mural-bg); color: var(--mural-ink); }
+.beeliever { background: var(--bee-bg); color: var(--bee-ink); }
+.netdatabar { background: var(--net-bg); color: var(--net-ink); }
+
+.lead.mural .art { align-self: center; }
+.fine { font-size: 15px; }
+
+@media (min-width: 700px) {
+  .duo { display: grid; grid-template-columns: 1fr 1fr; }
+  .duo .words { padding-inline: clamp(24px, 4vw, 72px); }
+  .duo .poster:first-child .words { padding-left: var(--gutter); }
+}
