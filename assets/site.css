@@ -1,0 +1,97 @@
+/* Archivo, self-hosted so the site makes no third-party requests. */
+@font-face {
+  font-family: Archivo;
+  src: url(archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #16131a);
+  --ink: light-dark(#1b1620, #f6f2f7);
+  --gutter: max(5vw, 20px);
+
+  --pink: #ffb0c8;
+  --maroon: #47082a;
+  --red: #e5322d;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 Archivo, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.02; text-wrap: balance; }
+.sub { font-size: 21px; font-weight: 700; font-stretch: 100%; letter-spacing: 0; line-height: 1.25; }
+p { max-width: 62ch; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+svg { display: block; }
+
+/* Header and footer */
+.top, .foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding: 26px var(--gutter);
+}
+.top h1 { font-size: clamp(38px, 6.4vw, 84px); }
+.top .home { font-size: 22px; font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; text-decoration: none; }
+.links { display: flex; flex-wrap: wrap; gap: 0 26px; font-weight: 600; }
+.links a { padding-block: 9px; }
+
+/* Placeholder copy: delete the class once the real words are in. */
+.todo { border: 2px dashed currentColor; border-radius: 6px; padding: 12px 15px; }
+.todo::before { content: "Placeholder. "; font-weight: 800; }
+
+/* Project posters */
+.poster { display: flex; flex-direction: column; overflow: clip; }
+.words { display: grid; gap: 18px; align-content: start; padding: 34px var(--gutter) 38px; }
+.poster h2 { font-size: clamp(34px, 3.3vw, 50px); }
+.poster .art { width: 100%; height: auto; }
+
+.mowmania { background: var(--pink); color: var(--maroon); }
+.oil { background: #1d1552; color: #fff; }
+.tree { background: #0b5a3a; color: #f3ffe6; }
+.point { background: #ffcf24; color: #1b1620; }
+
+.lead h1, .lead h2 { font-size: clamp(46px, 6.8vw, 150px); letter-spacing: -.035em; }
+
+@media (min-width: 640px) {
+  .lead { flex-direction: row; align-items: stretch; }
+  .lead .words { flex: 1 1 50%; align-content: end; }
+  .lead .art { flex: 1 1 50%; width: 50%; align-self: end; }
+  .trio .poster { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+}
+@media (min-width: 1000px) {
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .trio .poster { display: flex; align-items: stretch; }
+  .trio .words { padding-inline: clamp(24px, 2.6vw, 48px); }
+  .trio .poster:first-child .words { padding-left: var(--gutter); }
+}
+
+/* Plain sections */
+.band { display: grid; gap: 22px; padding: clamp(44px, 6vw, 88px) var(--gutter); }
+.band h1, .band > h2 { font-size: clamp(34px, 4.4vw, 60px); }
+@media (min-width: 800px) {
+  .split { grid-template-columns: 1fr 1.6fr; gap: 24px 48px; }
+}
+.stack { display: grid; gap: 30px; align-content: start; }
+.stack section { display: grid; gap: 10px; }
+
+.big { font-size: clamp(21px, 2.1vw, 30px); line-height: 1.4; max-width: 34em; text-wrap: pretty; }
+
+/* Screenshot slots on an app page */
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; max-width: 900px; }
+.shot { aspect-ratio: 9 / 19.5; border: 2px dashed currentColor; border-radius: 30px; display: grid; place-content: center; text-align: center; padding: 14px; }
