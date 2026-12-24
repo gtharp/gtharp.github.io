@@ -7,15 +7,55 @@
   font-display: swap;
 }
 
+/* Colours. Day is the default; night follows the device's setting. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#fff, #16131a);
-  --ink: light-dark(#1b1620, #f6f2f7);
   --gutter: max(5vw, 20px);
 
-  --pink: #ffb0c8;
-  --maroon: #47082a;
-  --red: #e5322d;
+  --bg: #fff;
+  --ink: #1b1620;
+
+  --mow-bg: #ffb0c8;
+  --mow-ink: #47082a;
+  --lawn-1: #2f8f3a;
+  --lawn-2: #8fd14f;
+  --lawn-3: #3fa345;
+  --lawn-4: #a5df5c;
+  --uncut: #1c6b2c;
+  --mower: #e5322d;
+  --mower-trim: #47082a;
+
+  --oil-bg: #1d1552;
+  --oil-ink: #fff;
+  --tree-bg: #0b5a3a;
+  --tree-ink: #f3ffe6;
+  --point-bg: #ffcf24;
+  --point-ink: #1b1620;
+  --ball: #e5322d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131017;
+    --ink: #f3eff5;
+
+    --mow-bg: #3a0d2a;
+    --mow-ink: #ffb9ce;
+    --lawn-1: #1d5a2a;
+    --lawn-2: #4c8a35;
+    --lawn-3: #2a6d33;
+    --lawn-4: #649c3d;
+    --uncut: #103d1c;
+    --mower: #e8453f;
+    --mower-trim: #1c0513;
+
+    --oil-bg: #17113f;
+    --oil-ink: #f1eefc;
+    --tree-bg: #08402a;
+    --tree-ink: #e6f4d8;
+    --point-bg: #2b230a;
+    --point-ink: #ffd23c;
+    --ball: #e8453f;
+  }
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -61,10 +101,10 @@ svg { display: block; }
 .poster h2 { font-size: clamp(34px, 3.3vw, 50px); }
 .poster .art { width: 100%; height: auto; }
 
-.mowmania { background: var(--pink); color: var(--maroon); }
-.oil { background: #1d1552; color: #fff; }
-.tree { background: #0b5a3a; color: #f3ffe6; }
-.point { background: #ffcf24; color: #1b1620; }
+.mowmania { background: var(--mow-bg); color: var(--mow-ink); }
+.oil { background: var(--oil-bg); color: var(--oil-ink); }
+.tree { background: var(--tree-bg); color: var(--tree-ink); }
+.point { background: var(--point-bg); color: var(--point-ink); }
 
 .lead h1, .lead h2 { font-size: clamp(46px, 6.8vw, 150px); letter-spacing: -.035em; }
 
