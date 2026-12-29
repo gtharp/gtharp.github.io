@@ -32,6 +32,8 @@
   --point-bg: #ffcf24;
   --point-ink: #1b1620;
   --ball: #e5322d;
+  --step-bg: #ffc2b5;
+  --step-ink: #43110a;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -55,6 +57,8 @@
     --point-bg: #2b230a;
     --point-ink: #ffd23c;
     --ball: #e8453f;
+    --step-bg: #3a120c;
+    --step-ink: #ffc2b5;
   }
 }
 
@@ -105,6 +109,7 @@ svg { display: block; }
 .oil { background: var(--oil-bg); color: var(--oil-ink); }
 .tree { background: var(--tree-bg); color: var(--tree-ink); }
 .point { background: var(--point-bg); color: var(--point-ink); }
+.stepframe { background: var(--step-bg); color: var(--step-ink); }
 
 .lead h1, .lead h2 { font-size: clamp(46px, 6.8vw, 150px); letter-spacing: -.035em; }
 
@@ -139,3 +144,10 @@ svg { display: block; }
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 32px clamp(20px, 3vw, 44px); max-width: 1100px; }
 .shots figure { display: grid; gap: 12px; align-content: start; max-width: 340px; margin: 0; }
 .shots img { display: block; width: 100%; height: auto; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); border-radius: 24px; }
+
+/* Drawn widgets and complications */
+.shots svg { width: 100%; height: auto; }
+.faces { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.faces figure { max-width: 240px; }
+.faces.small { grid-template-columns: repeat(2, minmax(0, 150px)); }
+@media (prefers-color-scheme: dark) { .faces svg { filter: drop-shadow(0 0 1px #6b6570); } }
