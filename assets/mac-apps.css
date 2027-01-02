@@ -22,6 +22,17 @@
   --bar-1: #0f7f86;
   --bar-2: #ff6b4a;
   --bar-3: #f4fffd;
+
+  --savers-bg: #06150f;
+  --savers-ink: #d5ffe4;
+  --rain: #1fc46a;
+  --rain-head: #e9fff1;
+  --pipe-1: #ff5a26;
+  --shine-1: #ffb08f;
+  --pipe-2: #6f8194;
+  --shine-2: #d3dee8;
+  --pipe-3: #24405c;
+  --shine-3: #4f7396;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -46,14 +57,27 @@
     --bar-1: #1c8b91;
     --bar-2: #f0684a;
     --bar-3: #c9f3ee;
+
+    --savers-bg: #030b07;
+    --savers-ink: #a9ecc2;
+    --rain: #189a54;
+    --rain-head: #c6f5d7;
+    --pipe-1: #d94a1e;
+    --shine-1: #f09672;
+    --pipe-2: #566575;
+    --shine-2: #a9b7c4;
+    --pipe-3: #1b3148;
+    --shine-3: #3d5b78;
   }
 }
 
 .mural { background: var(--mural-bg); color: var(--mural-ink); }
 .beeliever { background: var(--bee-bg); color: var(--bee-ink); }
 .netdatabar { background: var(--net-bg); color: var(--net-ink); }
+.savers { background: var(--savers-bg); color: var(--savers-ink); }
 
 .lead.mural .art { align-self: center; }
+.lead.savers .art { align-self: stretch; }
 .fine { font-size: 15px; }
 
 @media (min-width: 700px) {
